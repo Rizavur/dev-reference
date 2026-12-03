@@ -7,16 +7,25 @@
  *   2. Import it below and add it to TOPICS.
  * The sidebar, library, search and section links all pick it up automatically.
  */
+import aws from './aws';
 import caching from './caching';
 import cors from './cors';
+import docker from './docker';
 import git from './git';
 import httpStatus from './http-status';
 import jwt from './jwt';
+import nestjs from './nestjs';
+import nuxt from './nuxt';
 import oauth from './oauth';
+import openapi from './openapi';
 import passwords from './passwords';
+import prisma from './prisma';
 import regex from './regex';
 import saml from './saml';
+import sgts from './sgts';
+import singpass from './singpass';
 import sqlIndexes from './sql-indexes';
+import tanstack from './tanstack';
 import tls from './tls';
 import type { Topic } from './types';
 
@@ -27,16 +36,36 @@ export const TOPICS: readonly Topic[] = [
   saml,
   passwords,
   tls,
+  // Singapore GovTech
+  singpass,
+  sgts,
   // Web
   cors,
   caching,
   httpStatus,
+  // Frontend
+  nuxt,
+  tanstack,
+  // Backend
+  nestjs,
+  prisma,
+  openapi,
   // Data
   sqlIndexes,
+  // Infra & DevOps
+  docker,
+  aws,
   // Tools
   git,
   regex,
 ];
 
 /** Shown as placeholders in the library. Remove a name once its topic exists. */
-export const PLANNED: readonly string[] = [];
+export const PLANNED: readonly string[] = [
+  'CI/CD with GitHub Actions',
+  'Kubernetes',
+  'Observability',
+  'Redis and Queues',
+  'Testing Strategy',
+  'API Design Patterns',
+];

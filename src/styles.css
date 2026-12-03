@@ -793,3 +793,58 @@ input[type="range"] { width: 100%; accent-color: var(--blue); padding: 0; border
 /* Sidebar labels stay on one line; long badges use smaller text */
 .nav-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .badge-long { font-size: 0.6rem; letter-spacing: -0.02em; }
+
+/* ───────────── 15. Full-stack topic demos ───────────── */
+
+/* Checklist */
+.checklist { display: grid; gap: 10px; }
+.check-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.check-items label {
+  display: flex; gap: 12px; align-items: flex-start; margin: 0; cursor: pointer;
+  min-height: var(--tap); padding: 10px 12px; border-radius: var(--radius-sm);
+  background: var(--surface-2); color: var(--label); font-size: 1rem; font-weight: 400;
+  transition: background 0.25s var(--ease);
+}
+.check-items input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--green); }
+.check-items small { display: block; color: var(--label-2); font-size: 0.82rem; margin-top: 2px; }
+.check-items li.done label { background: var(--green-fill); }
+.check-items li.done .check-label { text-decoration: line-through; text-decoration-color: var(--green); color: var(--label-2); }
+
+/* Layered maps (SGTS, AWS) */
+.stack-map { display: grid; gap: 12px; }
+.layers { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.layer { display: grid; gap: 8px; padding: 12px; border-radius: var(--radius-sm); background: var(--cf); box-shadow: inset 4px 0 0 var(--c); }
+.layer-name { font-size: 0.76rem; font-weight: 700; color: var(--c); }
+.layer-products { display: flex; flex-wrap: wrap; gap: 6px; }
+.layer .chip { background: var(--surface); }
+.layer .chip[aria-pressed="true"] { background: var(--c); color: light-dark(#fff, #000); }
+
+/* Query simulator, N+1, layers */
+.query-sim, .n-plus-one, .layer-cache, .breaking, .iam { display: grid; gap: 12px; }
+.query-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; max-height: 320px; overflow-y: auto; }
+.query-log li { padding: 5px 10px; border-radius: 6px; background: var(--surface-2); animation: rise 0.25s var(--ease) backwards; }
+.query-log code { background: none !important; padding: 0; font-size: 0.76rem; }
+.query-log li.more { color: var(--label-2); font-size: 0.82rem; }
+.layer-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column-reverse; gap: 4px; }
+.layer-stack li {
+  display: flex; justify-content: space-between; gap: 10px; align-items: center;
+  padding: 9px 12px; border-radius: var(--radius-sm); background: var(--cf);
+  box-shadow: inset 4px 0 0 var(--c); animation: rise 0.3s var(--ease) backwards;
+}
+.layer-stack code { background: none !important; padding: 0; font-size: 0.82rem; }
+.layer-stack span { font-size: 0.76rem; font-weight: 700; color: var(--c); white-space: nowrap; }
+
+/* Breaking-change checker */
+.change-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.change-list label {
+  display: flex; gap: 12px; align-items: flex-start; margin: 0; cursor: pointer;
+  min-height: var(--tap); padding: 10px 12px; border-radius: var(--radius-sm);
+  background: var(--surface-2); color: var(--label); font-size: 1rem; font-weight: 400;
+}
+.change-list li.on label { background: var(--cf); }
+.change-list input { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+.change-list small { display: block; color: var(--c); font-size: 0.82rem; font-weight: 600; margin-top: 2px; }
+
+/* IAM */
+.iam-toggles { display: grid; gap: 2px 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.toggle-hint { display: block; font-size: 0.76rem; color: var(--label-2); }

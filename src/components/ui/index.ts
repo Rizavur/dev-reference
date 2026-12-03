@@ -1,6 +1,7 @@
 // Shared building blocks for topic pages.
 export { Analogy } from './Analogy';
 export { Callout } from './Callout';
+export { Checklist, type ChecklistItem } from './Checklist';
 export { CheckGates, type Gate, type GateScenario } from './CheckGates';
 export { CodeBlock } from './CodeBlock';
 export { DataTable } from './DataTable';
