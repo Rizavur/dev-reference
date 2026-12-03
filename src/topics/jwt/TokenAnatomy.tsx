@@ -4,8 +4,8 @@
  * and never moves when Reduce Motion is on.
  */
 import { useEffect, useState } from 'react';
-import { encodeJson } from '../lib/jwt';
-import { SegmentedControl, type SegmentOption } from './ui';
+import { encodeJson } from '../../lib/jwt';
+import { SegmentedControl, type SegmentOption } from '../../components/ui';
 
 type Colour = 'pink' | 'sky' | 'purple' | 'orange' | 'yellow' | 'green';
 

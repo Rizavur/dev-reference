@@ -4,7 +4,7 @@
  * on transform and opacity, switched off by Reduce Motion).
  */
 import { useState } from 'react';
-import { SegmentedControl, type SegmentOption } from './ui';
+import { SegmentedControl, type SegmentOption } from '../../components/ui';
 
 type Mode = 'oaep' | 'ecdh' | 'dir';
 

@@ -12,7 +12,7 @@ import {
   signHs256,
   type Inspection,
   type JwtPayload,
-} from '../lib/jwt';
+} from '../../lib/jwt';
 
 const SECRET = 'correct-horse-battery-staple';
 const WRONG_SECRET = 'guess123';

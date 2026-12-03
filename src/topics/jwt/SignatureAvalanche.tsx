@@ -3,8 +3,8 @@
  * The signature is like a fingerprint of the exact bytes it covers.
  */
 import { useEffect, useState } from 'react';
-import { signHs256 } from '../lib/jwt';
-import { SegmentedControl, type SegmentOption } from './ui';
+import { signHs256 } from '../../lib/jwt';
+import { SegmentedControl, type SegmentOption } from '../../components/ui';
 
 type Role = 'reader' | 'admin';
 

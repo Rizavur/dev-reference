@@ -4,7 +4,7 @@
  * with asymmetric algorithms only the issuer can sign.
  */
 import { useState } from 'react';
-import { SegmentedControl, type SegmentOption } from './ui';
+import { SegmentedControl, type SegmentOption } from '../../components/ui';
 
 type Algorithm = 'HS256' | 'RS256' | 'ES256' | 'EdDSA';
 type KeyKind = 'secret' | 'private' | 'public';

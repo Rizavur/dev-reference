@@ -3,7 +3,7 @@
  * in order, and the first failed check stops it.
  */
 import { useEffect, useState } from 'react';
-import { SegmentedControl, type SegmentOption } from './ui';
+import { SegmentedControl, type SegmentOption } from '../../components/ui';
 
 type Scenario = 'valid' | 'none' | 'forged' | 'expired' | 'audience';
 

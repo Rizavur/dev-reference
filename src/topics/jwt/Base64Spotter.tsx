@@ -3,7 +3,7 @@
  * JSON that starts with {" always encodes to eyJ…, which is how you recognise JWT parts by eye.
  */
 import { useId, useState } from 'react';
-import { bytesToBase64Url } from '../lib/jwt';
+import { bytesToBase64Url } from '../../lib/jwt';
 
 const PRESETS = [
   { label: 'Header', text: '{"alg":"HS256","typ":"JWT"}' },

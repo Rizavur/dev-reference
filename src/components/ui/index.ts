@@ -5,4 +5,7 @@ export { CodeBlock } from './CodeBlock';
 export { DataTable } from './DataTable';
 export { Disclosure } from './Disclosure';
 export { Glossary } from './Glossary';
+export { MistakeGrid, type Mistake } from './MistakeGrid';
+export { SequenceStage, type Lane, type Message } from './SequenceStage';
+export { StepControls } from './StepControls';
 export { SegmentedControl, type SegmentOption } from './SegmentedControl';

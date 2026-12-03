@@ -2,18 +2,17 @@
  * Topic: JWT, JWS and JWE.
  * Each section's Content is a small component; the data at the bottom ties them together.
  */
-import { AttackGrid } from '../components/AttackGrid';
-import { Base64Spotter } from '../components/Base64Spotter';
-import { EnvelopeCompare } from '../components/EnvelopeCompare';
-import { JweLockbox } from '../components/JweLockbox';
-import { JwtPlayground } from '../components/JwtPlayground';
-import { SignatureAvalanche } from '../components/SignatureAvalanche';
-import { SigningModels } from '../components/SigningModels';
-import { TokenAnatomy } from '../components/TokenAnatomy';
-import { TokenLifecycle } from '../components/TokenLifecycle';
-import { ValidationGates } from '../components/ValidationGates';
-import { Analogy, Callout, CodeBlock, DataTable, Glossary } from '../components/ui';
-import type { Topic } from './types';
+import { Analogy, Callout, CodeBlock, DataTable, Glossary, MistakeGrid, type Mistake } from '../../components/ui';
+import type { Topic } from '../types';
+import { Base64Spotter } from './Base64Spotter';
+import { EnvelopeCompare } from './EnvelopeCompare';
+import { JweLockbox } from './JweLockbox';
+import { JwtPlayground } from './JwtPlayground';
+import { SignatureAvalanche } from './SignatureAvalanche';
+import { SigningModels } from './SigningModels';
+import { TokenAnatomy } from './TokenAnatomy';
+import { TokenLifecycle } from './TokenLifecycle';
+import { ValidationGates } from './ValidationGates';
 
 function Family() {
   return (
@@ -233,8 +232,19 @@ function Validation() {
   );
 }
 
+const ATTACKS: readonly Mistake[] = [
+  { name: 'alg: none', severity: 'Critical', like: 'A ticket stamped “no check needed”, and the bouncer believes it.', fix: 'Always pass an explicit algorithms allowlist.' },
+  { name: 'Algorithm confusion', severity: 'Critical', like: 'The guard lets visitors choose the lock, and one lock’s code is printed on the door (the public key).', fix: 'Bind each key to exactly one algorithm.' },
+  { name: 'Weak HMAC secret', severity: 'High', like: 'A 3-digit padlock: take it home and try every code.', fix: 'Use 256+ random bits from a secrets manager.' },
+  { name: 'Skipping iss, aud or exp', severity: 'High', like: 'Accepting a cinema ticket for a different film, or last year’s.', fix: 'Check issuer, audience and expiry on every request.' },
+  { name: 'kid injection', severity: 'High', like: 'Letting the visitor tell the guard which drawer holds the master key.', fix: 'kid is a lookup into keys you already trust, nothing more.' },
+  { name: 'jku, x5u or jwk headers', severity: 'High', like: 'A passport that says “to check me, call this number” (the forger’s friend).', fix: 'Ignore these headers, or allowlist exact URLs.' },
+  { name: 'Tokens in localStorage', severity: 'Medium', like: 'Keeping the house key under the doormat: any injected script finds it.', fix: 'HttpOnly cookies or a backend-for-frontend.' },
+  { name: 'Weak JWE options', severity: 'Medium', like: 'A strong safe with an old, pickable lock (RSA1_5, unchecked curves).', fix: 'RSA-OAEP-256, a maintained library, a cap on p2c.' },
+];
+
 function Attacks() {
-  return <AttackGrid />;
+  return <MistakeGrid items={ATTACKS} />;
 }
 
 function Recipes() {

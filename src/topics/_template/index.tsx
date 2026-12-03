@@ -1,5 +1,5 @@
 /**
- * Template for a new topic. Copy this file, rename it, then register it in index.ts.
+ * Template for a new topic. Copy this folder, rename it, then register it in index.ts.
  *
  * Building blocks (from ../components/ui):
  *   <Callout tone="tip" | "warn" | "danger" title="…">…</Callout>
@@ -10,8 +10,8 @@
  *   <SegmentedControl label="…" options={…} value={…} onChange={…} />
  * Inline code is plain <code>. Interactive widgets go in ../components, one per file.
  */
-import { Callout } from '../components/ui';
-import type { Topic } from './types';
+import { Callout } from '../../components/ui';
+import type { Topic } from '../types';
 
 function Basics() {
   return (
