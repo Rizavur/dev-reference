@@ -10,7 +10,8 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   {
     files: ['scripts/**/*.mjs'],
-    languageOptions: { ecmaVersion: 2022, globals: globals.node },
+    // Node script that also runs code inside the page (page.evaluate), so both sets of globals apply
+    languageOptions: { ecmaVersion: 2022, globals: { ...globals.node, ...globals.browser } },
   },
   {
     files: ['**/*.{ts,tsx}'],
