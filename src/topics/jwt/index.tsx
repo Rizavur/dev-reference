@@ -71,17 +71,21 @@ function Claims() {
     <>
       <Analogy>Claims are the fields on a boarding pass: who, for which flight, valid until when.</Analogy>
       <DataTable
-        head={['Claim', 'Boarding Pass', 'Means']}
+        head={['Claim', 'Stands For', 'Boarding Pass', 'Means']}
         rows={[
-          [<code>iss</code>, 'Airline', 'Who issued it'],
-          [<code>sub</code>, 'Passenger', 'Who it’s about'],
-          [<code>aud</code>, 'Flight number', 'Which service it’s for'],
-          [<code>exp</code>, 'Boarding closes', 'Expiry time (Unix seconds)'],
-          [<code>nbf</code>, 'Boarding opens', 'Not valid before'],
-          [<code>iat</code>, 'Printed at', 'Issue time'],
-          [<code>jti</code>, 'Ticket number', 'Unique ID, for revoking one token'],
+          [<code>iss</code>, 'Issuer', 'Airline', 'Who issued it'],
+          [<code>sub</code>, 'Subject', 'Passenger', 'Who it’s about'],
+          [<code>aud</code>, 'Audience', 'Flight number', 'Which service it’s for'],
+          [<code>exp</code>, 'Expiration time', 'Boarding closes', 'Expiry time (Unix seconds)'],
+          [<code>nbf</code>, 'Not before', 'Boarding opens', 'Not valid before'],
+          [<code>iat</code>, 'Issued at', 'Printed at', 'Issue time'],
+          [<code>jti</code>, 'JWT ID', 'Ticket number', 'Unique ID, for revoking one token'],
         ]}
       />
+      <p className="muted">
+        Names are three letters to keep tokens small (RFC 7519). Times are Unix <b>seconds</b>, not the milliseconds{' '}
+        <code>Date.now()</code> returns: use <code>Math.floor(Date.now() / 1000)</code>.
+      </p>
       <Callout tone="warn" title="Everyone Can Read Them">
         <p>Keep custom claims small and never secret.</p>
       </Callout>
