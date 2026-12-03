@@ -27,7 +27,7 @@ jobs:
             step npm install --save react@latest react-dom@latest
             step npm install --save-dev @eslint/js@latest @types/react@latest @types/react-dom@latest \
               @vitejs/plugin-react@latest eslint@latest eslint-plugin-react-hooks@latest globals@latest \
-              typescript@latest typescript-eslint@latest vite@latest vitest@latest
+              typescript@~6.0 typescript-eslint@latest vite@latest vitest@latest
           else
             step npm install
           fi
