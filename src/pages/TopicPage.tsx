@@ -4,8 +4,8 @@ import type { Topic } from '../topics/types';
 
 interface TopicPageProps {
   topic: Topic;
-  /** Called with the id of the section currently on screen. */
-  onSectionInView: (sectionId: string) => void;
+  /** Called with the section currently on screen. */
+  onSectionInView: (section: { topicId: string; sectionId: string }) => void;
 }
 
 export function TopicPage({ topic, onSectionInView }: TopicPageProps) {
@@ -15,7 +15,7 @@ export function TopicPage({ topic, onSectionInView }: TopicPageProps) {
       (entries) => {
         const visible = entries.find((entry) => entry.isIntersecting);
         const id = visible?.target.getAttribute('data-section');
-        if (id) onSectionInView(id);
+        if (id) onSectionInView({ topicId: topic.id, sectionId: id });
       },
       { rootMargin: '-10% 0px -70% 0px' },
     );

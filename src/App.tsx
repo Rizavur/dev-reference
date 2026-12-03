@@ -18,17 +18,18 @@ const WIDE_SCREEN = '(min-width: 900px)';
 export function App() {
   const route = useRoute();
   const [query, setQuery] = useState('');
-  const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
+  // Remember which topic the highlighted section belongs to, so it resets on navigation without an effect.
+  const [inView, setInView] = useState<{ topicId: string; sectionId: string } | null>(null);
+  const activeSectionId = inView?.topicId === route ? inView.sectionId : null;
   const searchRef = useRef<HTMLInputElement>(null);
   /** A section to scroll to once the next topic page has rendered. */
   const pendingSectionId = useRef<string | null>(null);
 
   const topic = TOPICS.find((t) => t.id === route);
 
-  // Title, scroll position and section highlight follow the route.
+  // Title and scroll position follow the route.
   useEffect(() => {
     document.title = topic ? `${topic.title} · ${SITE_NAME}` : route === SEARCH_ROUTE ? `Search · ${SITE_NAME}` : SITE_NAME;
-    setActiveSectionId(null);
     const sectionId = pendingSectionId.current;
     pendingSectionId.current = null;
     if (topic && sectionId) scrollToSection(topic.id, sectionId);
@@ -56,7 +57,7 @@ export function App() {
   let page;
   if (route === '') page = <LibraryPage />;
   else if (route === SEARCH_ROUTE) page = <SearchPage query={query} onQueryChange={setQuery} onOpen={openResult} />;
-  else if (topic) page = <TopicPage key={topic.id} topic={topic} onSectionInView={setActiveSectionId} />;
+  else if (topic) page = <TopicPage key={topic.id} topic={topic} onSectionInView={setInView} />;
   else page = <NotFoundPage />;
 
   return (
