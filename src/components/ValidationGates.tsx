@@ -40,21 +40,15 @@ const OPTIONS: readonly SegmentOption<Scenario>[] = (Object.keys(SCENARIOS) as S
 
 const STEP_MS = 420;
 
-export function ValidationGates() {
-  const [scenario, setScenario] = useState<Scenario>('valid');
-  const [run, setRun] = useState(0);
-  /** How many gates the token has reached so far. */
-  const [reached, setReached] = useState(0);
-  const info = SCENARIOS[scenario];
+const prefersReducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** One walk through the gates. Re-mounted (via key) for each new run, so it starts fresh. */
+function GateRun({ info }: { info: ScenarioInfo }) {
   const lastGate = info.failsAt ?? GATES.length - 1;
+  /** How many gates the token has reached so far. */
+  const [reached, setReached] = useState(() => (prefersReducedMotion() ? lastGate + 1 : 0));
 
-  // Start (or restart) the walk when the scenario changes or the reader asks again.
-  useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setReached(reduceMotion ? lastGate + 1 : 0);
-  }, [scenario, run, lastGate]);
-
-  // Then move one gate forward at a time until the token stops.
+  // Move one gate forward at a time until the token stops.
   useEffect(() => {
     if (reached > lastGate) return undefined;
     const timer = setTimeout(() => setReached((n) => n + 1), STEP_MS);
@@ -64,12 +58,7 @@ export function ValidationGates() {
   const finished = reached > lastGate;
 
   return (
-    <div className="card gates">
-      <SegmentedControl label="Token to check" options={OPTIONS} value={scenario} onChange={setScenario} />
-      <p className="gate-token">
-        <span className="gate-token-label">Token</span> {info.token}
-      </p>
-
+    <>
       <ol className="gate-list">
         {GATES.map((gate, i) => {
           const state = i >= reached ? 'waiting' : i === info.failsAt ? 'fail' : 'pass';
@@ -90,11 +79,30 @@ export function ValidationGates() {
           );
         })}
       </ol>
+      <p className={`outcome ${!finished ? 'c-gray' : info.failsAt === null ? 'c-green' : 'c-red'}`} aria-live="polite">
+        {!finished
+          ? 'Checking…'
+          : info.failsAt === null
+            ? info.reason
+            : `Stopped at ${GATES[info.failsAt]?.name ?? ''}: ${info.reason}`}
+      </p>
+    </>
+  );
+}
 
-      <div className="row between">
-        <p className={`outcome ${!finished ? 'c-gray' : info.failsAt === null ? 'c-green' : 'c-red'}`} aria-live="polite">
-          {!finished ? 'Checking…' : info.failsAt === null ? info.reason : `Stopped at ${GATES[info.failsAt]?.name ?? ''}: ${info.reason}`}
-        </p>
+export function ValidationGates() {
+  const [scenario, setScenario] = useState<Scenario>('valid');
+  const [run, setRun] = useState(0);
+  const info = SCENARIOS[scenario];
+
+  return (
+    <div className="card gates">
+      <SegmentedControl label="Token to check" options={OPTIONS} value={scenario} onChange={setScenario} />
+      <p className="gate-token">
+        <span className="gate-token-label">Token</span> {info.token}
+      </p>
+      <GateRun key={`${scenario}-${run}`} info={info} />
+      <div className="row">
         <button type="button" className="small" onClick={() => setRun((r) => r + 1)}>
           Run Again
         </button>
