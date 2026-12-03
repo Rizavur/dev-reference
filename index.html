@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <!-- viewport-fit=cover + env(safe-area-inset-*) padding in CSS (Apple HIG: respect safe areas) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Follow the system light / dark appearance -->
+  <meta name="color-scheme" content="light dark" />
+  <title>Dev reference</title>
+
+  <!-- No web fonts: the system font stack gives SF Pro on Apple devices. -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Shown until React mounts (or if a script fails to load). -->
+  <div id="root">
+    <p class="boot">Loading reference…</p>
+  </div>
+
+  <!--
+    React 18 + htm, loaded as plain browser builds: no build step needed.
+    htm lets us write JSX-like markup in normal JavaScript template strings.
+  -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+
+  <!-- The app itself: ES modules, one file per component / topic. -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
