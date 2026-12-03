@@ -30,8 +30,9 @@ await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch();
 
 for (const scheme of ['light', 'dark']) {
-  for (const { name, ...viewport } of VIEWPORTS) {
-    const context = await browser.newContext({ ...viewport, colorScheme: scheme, reducedMotion: 'reduce' });
+  for (const { name, width, height, ...device } of VIEWPORTS) {
+    const viewport = { width, height };
+    const context = await browser.newContext({ viewport, ...device, colorScheme: scheme, reducedMotion: 'reduce' });
     const page = await context.newPage();
     page.on('pageerror', (error) => console.error(`[${name}/${scheme}] page error:`, error.message));
     for (const route of routes) {
