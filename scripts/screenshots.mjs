@@ -38,6 +38,16 @@ for (const scheme of ['light', 'dark']) {
       await page.goto(`${BASE}#${route}`);
       await page.waitForSelector('main h1');
       await page.waitForTimeout(300);
+      // Report anything wider than the screen (horizontal overflow breaks phone layouts).
+      const layout = await page.evaluate(() => {
+        const vw = document.documentElement.clientWidth;
+        const wide = [...document.querySelectorAll('body *')]
+          .filter((el) => el.getBoundingClientRect().right > vw + 1)
+          .slice(0, 5)
+          .map((el) => `${el.tagName.toLowerCase()}.${[...el.classList].join('.')} → ${Math.round(el.getBoundingClientRect().right)}px`);
+        return { innerWidth: window.innerWidth, clientWidth: vw, scrollWidth: document.documentElement.scrollWidth, wide };
+      });
+      if (name === 'phone' && scheme === 'light') console.log(`[layout] ${route || 'home'}`, JSON.stringify(layout));
       const file = `${OUT}/${route || 'home'}-${name}-${scheme}.png`;
       // Phones: the first two screens; desktop: the first screen.
       await page.screenshot({
