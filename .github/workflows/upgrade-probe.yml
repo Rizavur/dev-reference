@@ -36,11 +36,17 @@ jobs:
           step npm run typecheck
           step npm test
           step npm run build
+      - name: Report log as an annotation
+        if: always()
+        run: |
+          body=$(grep -v '^npm warn' upgrade.log | tail -c 60000 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+          echo "::warning title=upgrade-log::${body}"
       - name: Commit results
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json package-lock.json upgrade.log
+          git add -A
           git commit -m "Upgrade probe results" || exit 0
-          git push
+          git push origin HEAD:upgrade-deps 2>&1 | tee push.txt
+          echo "::warning title=push::$(tr '\n' ' ' < push.txt)"
