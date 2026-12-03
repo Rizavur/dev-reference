@@ -191,6 +191,7 @@ function Reading() {
 const oauth: Topic = {
   id: 'oauth',
   title: 'OAuth 2.0 & OpenID Connect',
+  shortTitle: 'OAuth & OIDC',
   badge: { text: 'OA', color: '#0a84ff' },
   group: 'Security',
   summary: 'Letting an app act for you without your password, and knowing who signed in.',

@@ -57,7 +57,9 @@ export function Sidebar({ route, activeSectionId, query, onQueryChange, searchRe
                 onClick={() => navigate(topic.id)}
               >
                 <TopicBadge badge={topic.badge} />
-                {topic.title}
+                <span className="nav-label" title={topic.title}>
+                  {topic.shortTitle ?? topic.title}
+                </span>
               </button>
               {route === topic.id && (
                 <div className="nav-sub">

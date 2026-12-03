@@ -18,6 +18,8 @@ export interface Topic {
   /** Used in the URL: #<id>. Letters, digits and hyphens only. */
   id: string;
   title: string;
+  /** Optional shorter name for the sidebar, where long titles would wrap. */
+  shortTitle?: string;
   /** The small coloured square in the sidebar and library. */
   badge: { text: string; color: string };
   /** Sidebar group heading, such as "Security". */

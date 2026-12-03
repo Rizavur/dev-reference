@@ -789,3 +789,7 @@ input[type="range"] { width: 100%; accent-color: var(--blue); padding: 0; border
 .pieces { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .pieces li { display: grid; grid-template-columns: minmax(3.5em, max-content) minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 6px 10px; border-radius: 6px; background: var(--surface-2); }
 .pieces code { background: none !important; padding: 0; color: var(--purple); font-weight: 600; }
+
+/* Sidebar labels stay on one line; long badges use smaller text */
+.nav-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge-long { font-size: 0.6rem; letter-spacing: -0.02em; }
