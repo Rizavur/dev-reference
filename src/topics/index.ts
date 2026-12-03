@@ -14,9 +14,29 @@ import httpStatus from './http-status';
 import jwt from './jwt';
 import oauth from './oauth';
 import passwords from './passwords';
+import regex from './regex';
+import saml from './saml';
+import sqlIndexes from './sql-indexes';
+import tls from './tls';
 import type { Topic } from './types';
 
-export const TOPICS: readonly Topic[] = [jwt, oauth, passwords, cors, caching, httpStatus, git];
+export const TOPICS: readonly Topic[] = [
+  // Security
+  jwt,
+  oauth,
+  saml,
+  passwords,
+  tls,
+  // Web
+  cors,
+  caching,
+  httpStatus,
+  // Data
+  sqlIndexes,
+  // Tools
+  git,
+  regex,
+];
 
 /** Shown as placeholders in the library. Remove a name once its topic exists. */
-export const PLANNED: readonly string[] = ['HTTPS & TLS', 'SQL Indexes', 'Regular Expressions'];
+export const PLANNED: readonly string[] = [];

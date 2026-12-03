@@ -38,7 +38,7 @@ export function SequenceStage({ lanes, message, stepKey }: SequenceStageProps) {
 
   return (
     <div className={`sequence c-${message.colour ?? 'blue'}`}>
-      <div className="lanes">
+      <div className="lanes" style={{ gridTemplateColumns: `repeat(${lanes.length}, minmax(0, 1fr))` }}>
         {lanes.map((lane) => (
           <div
             key={lane.id}
@@ -50,6 +50,9 @@ export function SequenceStage({ lanes, message, stepKey }: SequenceStageProps) {
       </div>
 
       <div className="wire" key={stepKey}>
+        {lanes.map((lane) => (
+          <span key={lane.id} className="lane-line" style={{ left: `${centre(lane.id)}%` }} />
+        ))}
         {self ? (
           <span className="self-ring" style={{ left: `${from}%` }} />
         ) : (
