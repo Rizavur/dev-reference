@@ -25,25 +25,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
-      - name: Install dependencies
-        id: install
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            echo "No lockfile yet: resolving fresh and saving it as an artifact."
-            npm install
-            echo "generated-lockfile=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Upload generated lockfile
-        if: steps.install.outputs.generated-lockfile == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: package-lock
-          path: package-lock.json
-          retention-days: 7
+      - run: npm ci
 
       - run: npm run lint
       - run: npm run typecheck
