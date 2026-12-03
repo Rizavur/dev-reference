@@ -9,12 +9,15 @@
  */
 import aws from './aws';
 import betterAuth from './better-auth';
+import awsCompute from './aws-compute';
 import caching from './caching';
+import cloudwatch from './cloudwatch';
 import cors from './cors';
 import docker from './docker';
 import git from './git';
 import httpStatus from './http-status';
 import jwt from './jwt';
+import loadBalancers from './load-balancers';
 import nestjs from './nestjs';
 import nuxt from './nuxt';
 import oauth from './oauth';
@@ -27,6 +30,8 @@ import sgts from './sgts';
 import singpass from './singpass';
 import sqlIndexes from './sql-indexes';
 import tanstack from './tanstack';
+import terraform from './terraform';
+import terragrunt from './terragrunt';
 import tls from './tls';
 import type { Topic } from './types';
 
@@ -57,6 +62,11 @@ export const TOPICS: readonly Topic[] = [
   // Infra & DevOps
   docker,
   aws,
+  awsCompute,
+  loadBalancers,
+  cloudwatch,
+  terraform,
+  terragrunt,
   // Tools
   git,
   regex,
@@ -66,7 +76,6 @@ export const TOPICS: readonly Topic[] = [
 export const PLANNED: readonly string[] = [
   'CI/CD with GitHub Actions',
   'Kubernetes',
-  'Observability',
   'Redis and Queues',
   'Testing Strategy',
   'API Design Patterns',

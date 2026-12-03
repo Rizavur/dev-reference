@@ -931,3 +931,68 @@ input[type="range"] { width: 100%; accent-color: var(--blue); padding: 0; border
 .pn small { color: var(--label-2); font-size: 0.76rem; }
 .pn span { color: var(--blue); font-weight: 600; }
 .edit-link { font-size: 0.88rem; }
+
+/* ============================================================
+   17. Infra widgets: Terraform plan, Terragrunt waves, ECS, ALB, CloudWatch alarms
+   ============================================================ */
+.tag[class*="c-"] { background: var(--cf); color: var(--c); }
+.mono-line { font-family: var(--mono); font-size: 0.85rem; margin: 0; overflow-wrap: anywhere; color: var(--label-2); }
+
+/* Terraform: a terminal showing plan output */
+.plan-sim { display: grid; gap: 14px; }
+.terminal { border-radius: var(--radius-sm); overflow: hidden; background: #1c1c1e; color: #e5e5ea; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); }
+.terminal-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: #2c2c2e; }
+.terminal-bar span { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.terminal-bar span:nth-child(2) { background: #febc2e; }
+.terminal-bar span:nth-child(3) { background: #28c840; }
+.terminal-bar code { margin-left: 8px; background: none; color: #aeaeb2; font-size: 0.78rem; padding: 0; }
+.terminal pre { margin: 0; padding: 12px 14px; font-family: var(--mono); font-size: 0.82rem; line-height: 1.6; overflow-x: auto; white-space: pre; }
+.plan-line { display: block; color: var(--c, #e5e5ea); animation: rise 0.3s var(--ease) both; }
+.terminal .c-green { --c: #30d158; }
+.terminal .c-red { --c: #ff6961; }
+.terminal .c-orange { --c: #ffb340; }
+.terminal .c-yellow { --c: #ffd60a; }
+.terminal .c-purple { --c: #da8fff; }
+.terminal .c-gray { --c: #8e8e93; }
+.plan-count { font-weight: 700; }
+
+/* Terragrunt: dependency waves */
+.waves { list-style: none; margin: 14px 0 6px; padding: 0; display: grid; gap: 8px; }
+.wave { display: grid; grid-template-columns: 64px 1fr; gap: 2px 12px; align-items: center; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--fill); animation: rise 0.35s var(--ease) both; }
+.wave small { grid-column: 2; color: var(--label-2); }
+.wave-no { grid-row: span 2; font-size: 0.78rem; font-weight: 700; color: var(--label-2); text-transform: uppercase; }
+.wave-units { display: flex; flex-wrap: wrap; gap: 6px; }
+.unit-chip { font-weight: 600; }
+
+/* ECS: tasks in a service */
+.ecs-demo { display: grid; gap: 12px; }
+.ecs-head { display: flex; align-items: center; gap: 8px; }
+.tasks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; min-height: 64px; }
+.task { display: grid; place-items: center; gap: 2px; padding: 10px 6px; border-radius: var(--radius-sm); background: var(--cf); color: var(--c); border: 1.5px solid var(--c); transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); animation: rise 0.3s var(--ease) both; }
+.task small { font-size: 0.72rem; color: var(--label-2); }
+.task.starting { border-style: dashed; opacity: 0.7; }
+.task.stopping { opacity: 0.3; transform: scale(0.92); }
+
+/* ALB: rules and target groups */
+.alb { display: grid; gap: 12px; }
+.alb-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.alb-rules li { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--fill); font-size: 0.9rem; transition: background 0.25s var(--ease); }
+.alb-rules li.hit { background: var(--blue-fill, var(--fill)); outline: 1.5px solid var(--blue); }
+.rule-pri { font-family: var(--mono); font-size: 0.8rem; color: var(--label-2); }
+.alb-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.alb-group { display: grid; gap: 6px; align-content: start; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--separator); transition: border-color 0.25s var(--ease); }
+.alb-group.hit { border-color: var(--blue); }
+.target { display: flex; justify-content: space-between; align-items: center; gap: 6px; min-height: 40px; padding: 6px 10px; background: var(--cf); color: var(--c); font-family: var(--mono); font-size: 0.82rem; }
+.target small { font-family: inherit; font-size: 0.7rem; opacity: 0.85; }
+.target.chosen { outline: 2px solid var(--c); outline-offset: 1px; }
+
+/* CloudWatch: alarm simulator */
+.alarm-sim { display: grid; gap: 12px; }
+.chart { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; gap: 6px; height: 160px; padding-top: 4px; border-bottom: 1px solid var(--separator); }
+.bar { min-height: 0; padding: 0; border-radius: 6px 6px 0 0; background: var(--c); opacity: 0.85; transition: height 0.35s var(--ease), background 0.25s; }
+.bar:hover { opacity: 1; }
+.bar.missing { background: repeating-linear-gradient(135deg, var(--fill) 0 6px, transparent 6px 12px); border: 1px dashed var(--separator); }
+.threshold { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--red); pointer-events: none; z-index: 1; }
+.threshold small { position: absolute; right: 0; top: -18px; font-size: 0.7rem; color: var(--red); font-weight: 600; }
+.state-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.state-strip li { display: grid; place-items: center; height: 26px; border-radius: 6px; background: var(--cf); color: var(--c); font-weight: 700; font-size: 0.8rem; }
