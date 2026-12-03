@@ -82,7 +82,10 @@ const PARTIES = [
 
 export function SigningModels() {
   const [algorithm, setAlgorithm] = useState<Algorithm>('HS256');
+  /** The algorithm for which the Billing API last tried to forge a token. */
+  const [forgedWith, setForgedWith] = useState<Algorithm | null>(null);
   const info = ALGORITHMS[algorithm];
+  const forgeTried = forgedWith === algorithm;
 
   const keyFor = (issuer: boolean): KeyKind => {
     if (info.symmetric) return 'secret';
@@ -105,11 +108,26 @@ export function SigningModels() {
         ))}
       </div>
 
-      <p className="prose" aria-live="polite">
+      <p className="analogy-inline">
         {info.symmetric
-          ? 'Everyone holds the same secret, so any API that can check a token can also mint one. A leak anywhere means forged tokens everywhere.'
-          : 'Only the auth server holds the private key. APIs fetch the public key (usually from a JWKS URL) and can verify, but never forge.'}
+          ? 'Like one rubber stamp, copied for every office: anyone who can check the stamp can also stamp.'
+          : 'Like one stamp locked at HQ, with a photo of it in every office: offices can compare, never stamp.'}
       </p>
+
+      <div className="row between">
+        <button type="button" onClick={() => setForgedWith(algorithm)}>
+          Billing API Tries to Forge a Token
+        </button>
+      </div>
+      <div aria-live="polite">
+        {forgeTried && (
+          <p className={`outcome ${info.symmetric ? 'c-red' : 'c-green'}`} key={algorithm}>
+            {info.symmetric
+              ? 'It works: Billing signs role: admin with the shared secret, and Orders API accepts it.'
+              : 'It fails: Billing only has the public key, which can verify but cannot sign.'}
+          </p>
+        )}
+      </div>
 
       <dl className="facts">
         {info.facts.map(([label, value]) => (
