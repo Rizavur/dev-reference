@@ -69,3 +69,10 @@ export const PLANNED: readonly string[] = [
   'Testing Strategy',
   'API Design Patterns',
 ];
+
+/** Topics grouped by their `group`, keeping the order of TOPICS. */
+export const TOPIC_GROUPS: readonly (readonly [string, readonly Topic[]])[] = (() => {
+  const groups = new Map<string, Topic[]>();
+  for (const topic of TOPICS) groups.set(topic.group, [...(groups.get(topic.group) ?? []), topic]);
+  return [...groups.entries()];
+})();

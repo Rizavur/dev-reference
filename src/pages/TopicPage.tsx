@@ -1,6 +1,10 @@
 import { useEffect } from 'react';
 import { navigate, scrollToSection, sectionDomId } from '../app/routing';
+import { TopicBadge } from '../app/TopicBadge';
+import { TOPICS } from '../topics';
 import type { Topic } from '../topics/types';
+
+const REPO = 'https://github.com/Rizavur/dev-reference/blob/main/src/topics';
 
 interface TopicPageProps {
   topic: Topic;
@@ -31,11 +35,14 @@ export function TopicPage({ topic, onSectionInView }: TopicPageProps) {
       <button type="button" className="back" onClick={() => navigate('')}>
         <span aria-hidden="true">‹ </span>Library
       </button>
-      <header className="topic-head">
-        <p className="eyebrow">
-          {topic.group} · Updated {topic.updated}
-        </p>
-        <h1>{topic.title}</h1>
+      <header className="topic-head topic-hero">
+        <TopicBadge badge={topic.badge} size="lg" />
+        <div>
+          <p className="eyebrow">
+            {topic.group} · {topic.sections.length} sections · Updated {topic.updated}
+          </p>
+          <h1>{topic.title}</h1>
+        </div>
         <p className="lede">{topic.summary}</p>
       </header>
 
@@ -57,6 +64,38 @@ export function TopicPage({ topic, onSectionInView }: TopicPageProps) {
           </section>
         );
       })}
+
+      <TopicFooter topic={topic} />
     </article>
+  );
+}
+
+/** Previous / next topic, and a link to the source on GitHub. */
+function TopicFooter({ topic }: { topic: Topic }) {
+  const index = TOPICS.findIndex((t) => t.id === topic.id);
+  const previous = TOPICS[index - 1];
+  const next = TOPICS[index + 1];
+  return (
+    <footer className="topic-footer">
+      <nav className="prev-next" aria-label="More topics">
+        {previous ? (
+          <button type="button" className="pn prev" onClick={() => navigate(previous.id)}>
+            <small>Previous</small>
+            <span>‹ {previous.shortTitle ?? previous.title}</span>
+          </button>
+        ) : (
+          <span />
+        )}
+        {next && (
+          <button type="button" className="pn next" onClick={() => navigate(next.id)}>
+            <small>Next</small>
+            <span>{next.shortTitle ?? next.title} ›</span>
+          </button>
+        )}
+      </nav>
+      <a className="edit-link" href={`${REPO}/${topic.id}/index.tsx`} target="_blank" rel="noreferrer">
+        View this topic’s source on GitHub
+      </a>
+    </footer>
   );
 }

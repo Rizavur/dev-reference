@@ -1,7 +1,6 @@
 /** Sidebar for wide screens: search, the library, and the current topic's sections. */
 import type { Ref } from 'react';
-import { TOPICS } from '../topics';
-import type { Topic } from '../topics/types';
+import { TOPIC_GROUPS } from '../topics';
 import { BookIcon } from './icons';
 import { navigate, scrollToSection, SEARCH_ROUTE } from './routing';
 import { SearchField } from './SearchField';
@@ -14,15 +13,6 @@ interface SidebarProps {
   onQueryChange: (query: string) => void;
   searchRef: Ref<HTMLInputElement>;
 }
-
-/** Topics grouped by their `group`, keeping the order of TOPICS. */
-function groupTopics(topics: readonly Topic[]): [string, Topic[]][] {
-  const groups = new Map<string, Topic[]>();
-  for (const topic of topics) groups.set(topic.group, [...(groups.get(topic.group) ?? []), topic]);
-  return [...groups.entries()];
-}
-
-const GROUPS = groupTopics(TOPICS);
 
 export function Sidebar({ route, activeSectionId, query, onQueryChange, searchRef }: SidebarProps) {
   function changeQuery(next: string) {
@@ -45,7 +35,7 @@ export function Sidebar({ route, activeSectionId, query, onQueryChange, searchRe
         Library
       </button>
 
-      {GROUPS.map(([group, topics]) => (
+      {TOPIC_GROUPS.map(([group, topics]) => (
         <div key={group}>
           <div className="nav-group">{group}</div>
           {topics.map((topic) => (

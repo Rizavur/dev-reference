@@ -11,11 +11,17 @@ function luminance(hex: string): number {
 }
 
 /** The small coloured square that stands for a topic. Text turns dark on light colours, for contrast. */
-export function TopicBadge({ badge }: { badge: Topic['badge'] }) {
+interface TopicBadgeProps {
+  badge: Topic['badge'];
+  /** sm: sidebar, md: lists, lg: topic header */
+  size?: 'sm' | 'md' | 'lg';
+}
+
+export function TopicBadge({ badge, size = 'sm' }: TopicBadgeProps) {
   const dark = luminance(badge.color) > 0.4;
   return (
     <span
-      className={`badge${badge.text.length > 2 ? ' badge-long' : ''}`}
+      className={`badge badge-${size}${badge.text.length > 2 ? ' badge-long' : ''}`}
       style={{ background: badge.color, color: dark ? '#1d1d1f' : '#ffffff' }}
       aria-hidden="true"
     >
