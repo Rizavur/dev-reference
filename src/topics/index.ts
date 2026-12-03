@@ -8,6 +8,7 @@
  * The sidebar, library, search and section links all pick it up automatically.
  */
 import aws from './aws';
+import betterAuth from './better-auth';
 import caching from './caching';
 import cors from './cors';
 import docker from './docker';
@@ -34,6 +35,7 @@ export const TOPICS: readonly Topic[] = [
   jwt,
   oauth,
   saml,
+  betterAuth,
   passwords,
   tls,
   // Singapore GovTech
