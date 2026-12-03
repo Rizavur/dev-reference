@@ -12,8 +12,8 @@ const NAMES = [
 ] as const;
 
 /** Rows are stored in insertion order; the index keeps them sorted. */
-const TABLE_ORDER = [...NAMES].sort((a, b) => (a.length * 7 + a.charCodeAt(1)) % 13 - (b.length * 7 + b.charCodeAt(1)) % 13 || a.localeCompare(b));
-const SORTED = [...NAMES];
+const TABLE_ORDER: readonly string[] = [...NAMES].sort((a, b) => (a.length * 7 + a.charCodeAt(1)) % 13 - (b.length * 7 + b.charCodeAt(1)) % 13 || a.localeCompare(b));
+const SORTED: readonly string[] = [...NAMES];
 
 const TICK_MS = 140;
 const reducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
