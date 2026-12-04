@@ -996,3 +996,14 @@ input[type="range"] { width: 100%; accent-color: var(--blue); padding: 0; border
 .threshold small { position: absolute; right: 0; top: -18px; font-size: 0.7rem; color: var(--red); font-weight: 600; }
 .state-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
 .state-strip li { display: grid; place-items: center; height: 26px; border-radius: 6px; background: var(--cf); color: var(--c); font-weight: 700; font-size: 0.8rem; }
+
+/* Cookies: flag lab */
+.flag-lab { display: grid; gap: 12px; }
+.flag-switches { display: grid; gap: 4px; }
+.set-cookie { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--fill); color: var(--label); }
+.attack-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.attack-list li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--cf); transition: background 0.25s var(--ease); }
+.attack-list li > div { display: grid; gap: 2px; min-width: 0; }
+.attack-list small { color: var(--label-2); }
+.attack-list p { margin: 2px 0 0; font-size: 0.92rem; color: var(--c); }
+.attack-mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700; font-size: 0.8rem; }

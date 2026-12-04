@@ -13,6 +13,7 @@ import betterAuth from './better-auth';
 import awsCompute from './aws-compute';
 import caching from './caching';
 import cloudwatch from './cloudwatch';
+import cookies from './cookies';
 import cors from './cors';
 import docker from './docker';
 import git from './git';
@@ -43,6 +44,7 @@ export const TOPICS: readonly Topic[] = [
   oauth,
   saml,
   betterAuth,
+  cookies,
   passwords,
   tls,
   // Singapore GovTech
