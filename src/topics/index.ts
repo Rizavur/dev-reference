@@ -7,6 +7,7 @@
  *   2. Import it below and add it to TOPICS.
  * The sidebar, library, search and section links all pick it up automatically.
  */
+import authnAuthz from './authn-authz';
 import aws from './aws';
 import betterAuth from './better-auth';
 import awsCompute from './aws-compute';
@@ -37,6 +38,7 @@ import type { Topic } from './types';
 
 export const TOPICS: readonly Topic[] = [
   // Security
+  authnAuthz,
   jwt,
   oauth,
   saml,
